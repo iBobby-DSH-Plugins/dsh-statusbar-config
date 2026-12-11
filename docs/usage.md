@@ -72,11 +72,11 @@ It now labels that row with the summarization call's own usage:
 
 ## Compaction row
 
-Together with [`@local/dsh-fork-after-compaction`](https://github.com/iBobbyTS/dsh-fork-after-compaction), the action row under each compaction marker is formatted by this plugin too:
+Together with [`@local/dsh-fork-after-compaction`](https://github.com/iBobby-DSH-Plugins/dsh-fork-after-compaction), the action row under each compaction marker is formatted by this plugin too:
 
 - The row mirrors the shipped completed-Turn action row (copy / branch / usage / clock, without the feedback thumbs); its branch forks at that compaction's end.
 - The row owns its database glyph and the three counters; this plugin reads the raw buckets the row publishes and rewrites the text with the same formatter as the Turn pill, so both placements stay identical.
-- The producer owns the [row integration contract](https://github.com/iBobbyTS/dsh-fork-after-compaction/blob/main/docs/DEVELOPMENT.md#dsh-statusbar-config-integration). This plugin scans its owning Conversation on mount and listens for the producer's row-mount notification, then formats the exposed buckets. Without this plugin the row retains its fallback label and still forks.
+- The producer owns the [row integration contract](https://github.com/iBobby-DSH-Plugins/dsh-fork-after-compaction/blob/main/docs/DEVELOPMENT.md#dsh-statusbar-config-integration). This plugin scans its owning Conversation on mount and listens for the producer's row-mount notification, then formats the exposed buckets. Without this plugin the row retains its fallback label and still forks.
 - Only the text is replaced: the glyph and the narrow-viewport icon-only collapse stay with the row.
 
 

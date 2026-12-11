@@ -78,12 +78,12 @@
     "typescript": "5.9.3",
     "vitest": "4.1.11"
   },
-  "homepage": "https://github.com/iBobbyTS/dsh-statusbar-config#readme",
+  "homepage": "https://github.com/iBobby-DSH-Plugins/dsh-statusbar-config#readme",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/iBobbyTS/dsh-statusbar-config.git"
+    "url": "git+https://github.com/iBobby-DSH-Plugins/dsh-statusbar-config.git"
   },
-  "bugs": "https://github.com/iBobbyTS/dsh-statusbar-config/issues",
+  "bugs": "https://github.com/iBobby-DSH-Plugins/dsh-statusbar-config/issues",
   "author": "MannixHu",
   "dependencies": {
     "zod": "^4.5.4"

@@ -20,7 +20,7 @@
 安装本 fork：
 
 ```sh
-dsh plugin --profile desktop add github:iBobbyTS/dsh-statusbar-config
+dsh plugin --profile desktop add github:iBobby-DSH-Plugins/dsh-statusbar-config
 ```
 
 Desktop 应先启动一次、完全退出后使用应用自带 CLI；网页 profile 使用 `--profile web`。安装或更新后重启目标 Host 并刷新客户端。仓库提供预构建 `lib/`，安装无需构建。

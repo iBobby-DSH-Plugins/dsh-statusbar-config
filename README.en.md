@@ -20,7 +20,7 @@ An isolated DSH 0.2.2-rc.2 Web instance passed three-bucket value display, Windo
 Install this fork:
 
 ```sh
-dsh plugin --profile desktop add github:iBobbyTS/dsh-statusbar-config
+dsh plugin --profile desktop add github:iBobby-DSH-Plugins/dsh-statusbar-config
 ```
 
 For Desktop, launch it once, quit it, and use its bundled CLI. Use `--profile web` for the browser profile. Restart the target Host and refresh its client after installation or updates. Checked-in `lib/` entrypoints require no install-time build.
