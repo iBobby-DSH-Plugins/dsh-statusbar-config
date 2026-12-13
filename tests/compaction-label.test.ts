@@ -12,7 +12,9 @@ const entry: CompactionUsageEntry = {
 /** Minimal stand-in for one shipped compaction button and its marker icon. */
 function marker(summaryText: string) {
   const button = {
-    lastElementChild: { textContent: summaryText },
+    lastElementChild: { textContent: '在侧栏查看摘要' },
+    querySelector: (selector: string) => selector === ':scope > span[aria-hidden="true"]:nth-child(3) + span'
+      ? { textContent: summaryText } : null,
     setAttribute: vi.fn(),
     removeAttribute: vi.fn(),
     style: { setProperty: vi.fn(), removeProperty: vi.fn() },
@@ -57,6 +59,12 @@ describe('compaction marker label', () => {
   it('keys entries by the counts each marker prints', () => {
     expect(countsKey(entry)).toBe('709/413235')
     expect(countsKey(shadowedCounts('已压缩 709 条历史记录（约 413235 tokens）')!)).toBe(countsKey(entry))
+  })
+
+  it('ignores the trailing sidebar action and leaves it accessible', () => {
+    const { button } = marker('已压缩 709 条历史记录（约 413235 tokens）')
+    expect(labelMarkerButton(button as unknown as Element, entriesByCounts([entry]))).toBe(true)
+    expect(button.lastElementChild.textContent).toBe('在侧栏查看摘要')
   })
 
   it('labels a marker through the per-button entry point', () => {

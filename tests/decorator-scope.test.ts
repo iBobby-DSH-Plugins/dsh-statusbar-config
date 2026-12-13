@@ -59,8 +59,7 @@ describe('per-conversation decorators', () => {
   })
 
   it('observes and decorates only its mounted conversation, including later rows', () => {
-    const row = { ...element(), lastElementChild: { textContent: 'Compacted 10 items (~20 tokens)' },
-      querySelector: () => ({}) }
+    const row = { ...element(), querySelector: () => ({ textContent: 'Compacted 10 items (~20 tokens)' }) }
     const icon = { closest: () => row }
     const scope = { querySelectorAll: () => [icon], contains: (node: unknown) => node === row }
     const anchor = { current: { closest: () => scope } } as never

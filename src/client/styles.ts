@@ -1,5 +1,8 @@
 export const STYLE_ID = 'dsh-statusbar-config/styles'
 
+// DSH places the summary after the separator and may append an accessible action.
+export const COMPACTION_SUMMARY = 'span[aria-hidden="true"]:nth-child(3) + span'
+
 export const styles = `
 .dsc-stats{box-sizing:border-box;display:block;width:100%;max-width:var(--dsh-chat-content-width);margin:0 auto;padding:4px calc(var(--dsh-composer-side-clearance) + 16px) 0;color:var(--dsw-alias-label-tertiary);font-size:12px;line-height:20px;text-align:center;white-space:nowrap;text-overflow:ellipsis;overflow:hidden}
 .dsc-stats-separator{color:var(--dsw-alias-separator-primary);margin:0 10px}
@@ -74,11 +77,10 @@ export const styles = `
 @media(max-width:480px){[data-turn-tail][data-dsc-turn-usage=true] button[aria-haspopup=dialog]::after{display:none}}
 
 /* Compaction marker: the shipped row keeps its icon, hover disclosure,
-   expandable summary and pinned header; only the summary text changes, from the
+   sidebar action and accessible hint; only the summary text changes, from the
    estimated replaced-history size to the summarization call's 输入合计→输出.
-   The decorator publishes the label on the row's button, the last span is the
-   shipped summary, and the pseudo-element inherits the button's color. */
-[data-dsc-compaction-label=true] > span:last-child{display:none}
+   The decorator publishes the label on the row's button. The pseudo-element inherits the button's color. */
+[data-dsc-compaction-label=true] > ${COMPACTION_SUMMARY}{display:none}
 [data-dsc-compaction-label=true]::after{content:var(--dsc-compaction-label);flex:1 1 auto;min-width:0;overflow:hidden;color:inherit;font-size:var(--dsh-content-font-size-secondary,13px);line-height:calc(24px + var(--dsh-content-font-delta,0px));white-space:nowrap;text-overflow:ellipsis;font-variant-numeric:tabular-nums}
 
 /* Compaction Fork row (dsh-fork-after-compaction): the row publishes its

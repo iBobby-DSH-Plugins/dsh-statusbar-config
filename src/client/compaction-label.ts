@@ -5,15 +5,16 @@
  * text for the summarization call's own `所有输入之和 → 输出` Token usage.
  *
  * There is a `conversation.chat.commandview` Slot keyed by command name, but
- * replacing the row would re-own the context icon, the hover disclosure, the
- * expandable Markdown summary and the pinned-header layout. The Host
- * projection therefore carries the usage, a invisible decorator (the
+ * replacing the row would re-own the context icon, the hover disclosure and
+ * the action opening the summary in the sidebar. The Host
+ * projection therefore carries the usage, an invisible decorator (the
  * composer dock entry, which is always mounted) matches each rendered marker
  * by the two counts it still prints when that pair is unique. The stylesheet hides the
  * shipped text and shows the label from a custom property. The row itself
  * stays exactly the shipped one.
  */
 import { useLayoutEffect, type RefObject } from 'react'
+import { COMPACTION_SUMMARY } from './styles.js'
 import { formatTokens } from './stats.js'
 import type { CompactionUsageEntry } from './types.js'
 
@@ -88,7 +89,7 @@ export function entriesByCounts(entries: readonly CompactionUsageEntry[]): Map<s
  * @returns whether the row was labelled.
  */
 export function labelMarkerButton(button: Element, byCounts: Map<string, CompactionUsageEntry>): boolean {
-  const summary = button.lastElementChild
+  const summary = button.querySelector(`:scope > ${COMPACTION_SUMMARY}`)
   const counts = summary === null ? undefined : shadowedCounts(summary.textContent ?? '')
   const entry = counts === undefined ? undefined : byCounts.get(countsKey(counts))
   if (entry === undefined) {
