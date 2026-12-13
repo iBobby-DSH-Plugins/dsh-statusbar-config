@@ -53,11 +53,11 @@
   "license": "MIT",
   "engines": {
     "node": ">=22",
-    "dsh": ">=0.1.7-0"
+    "dsh": "0.3.0-rc.1"
   },
   "peerDependencies": {
     "@deepseek-ai/schemastery": "^3.18.5",
-    "react": "^18.3.1"
+    "react": "^19.3.1"
   },
   "peerDependenciesMeta": {
     "@deepseek-ai/schemastery": {
@@ -68,12 +68,12 @@
     }
   },
   "devDependencies": {
-    "@deepseek-ai/cordis": "4.1.0",
-    "@deepseek-ai/dsh-settings": "0.2.2-rc.2",
-    "@deepseek-ai/schemastery": "3.19.0",
+    "@deepseek-ai/cordis": "4.2.0",
+    "@deepseek-ai/dsh-settings": "0.3.0-rc.1",
+    "@deepseek-ai/schemastery": "3.20.0",
     "@types/node": "22.20.5",
-    "@types/react": "18.3.31",
-    "react": "18.3.1",
+    "@types/react": "19.3.2",
+    "react": "19.3.1",
     "tsdown": "0.22.14",
     "typescript": "5.9.3",
     "vitest": "4.1.11"

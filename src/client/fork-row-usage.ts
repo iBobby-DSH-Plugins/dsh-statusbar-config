@@ -77,7 +77,7 @@ export function applyForkRowUsageLabels(root: ParentNode): void {
  * Keep every rendered compaction row labelled with this plugin's format.
  * Mounted from the always-rendered composer dock entry, like the marker patch.
  */
-export function useForkRowUsagePatch(anchor: RefObject<HTMLElement>, sessionId: string): void {
+export function useForkRowUsagePatch(anchor: RefObject<HTMLElement | null>, sessionId: string): void {
   useLayoutEffect(() => {
     const scope = anchor.current?.closest('[data-conversation-content]')
     if (scope === undefined || scope === null) return

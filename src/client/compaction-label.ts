@@ -151,7 +151,7 @@ export function applyCompactionLabels(root: ParentNode, entries: readonly Compac
  * transcript mounts later.
  * @param useProjection - Session standard-props projection reader.
  */
-export function useCompactionLabelPatch(useProjection: ProjectionReader, anchor: RefObject<HTMLElement>, sessionId: string): void {
+export function useCompactionLabelPatch(useProjection: ProjectionReader, anchor: RefObject<HTMLElement | null>, sessionId: string): void {
   const entries = useProjection<readonly CompactionUsageEntry[]>(COMPACTION_USAGE_PROJECTION)
 
   useLayoutEffect(() => {
