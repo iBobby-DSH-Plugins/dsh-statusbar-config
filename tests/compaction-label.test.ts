@@ -4,6 +4,7 @@ import {
   countsKey, entriesByCounts, labelMarkerButton, markerButtonsIn, shadowedCounts,
 } from '../src/client/compaction-label.js'
 import type { CompactionUsageEntry } from '../src/client/types.js'
+import { COMPACTION_SUMMARY, styles } from '../src/client/styles.js'
 
 const entry: CompactionUsageEntry = {
   seq: 2392, items: 709, tokens: 413_235, inputTokens: 173_311, outputTokens: 2_449,
@@ -122,5 +123,25 @@ describe('ambiguous and removed compaction usage', () => {
     expect(row.button.style.removeProperty).toHaveBeenCalledWith(COMPACTION_LABEL_PROPERTY)
     applyCompactionLabels(row.root, [entry, { ...entry, seq: 5000 }])
     expect(row.button.removeAttribute).toHaveBeenCalledWith(COMPACTION_LABEL_ATTRIBUTE)
+  })
+})
+
+describe('compaction label stylesheet', () => {
+  const marker = '[data-dsc-compaction-label=true]'
+
+  it('draws the label through the shipped summary span, not the marker button', () => {
+    expect(styles).toContain(`${marker} > ${COMPACTION_SUMMARY}{font-size:0}`)
+    // The label rule restores the font size the collapsing rule removed.
+    expect(styles).toContain(`${marker} > ${COMPACTION_SUMMARY}::after{content:var(${COMPACTION_LABEL_PROPERTY});font-size:var(--dsh-content-font-size-secondary,13px);`)
+  })
+
+  it('keeps the summary span in layout and out of display:none, so its pseudo-element renders', () => {
+    expect(styles).not.toContain(`${marker} > ${COMPACTION_SUMMARY}{display:none}`)
+  })
+
+  it('generates nothing on the marker button pseudo-elements, which other decorators own', () => {
+    // dsh-row-time draws the row clock in the button's ::after; sharing that
+    // box silently replaced this label while the clock was installed.
+    expect(styles).not.toMatch(/\[data-dsc-compaction-label=true\]::(?:after|before)\s*\{/)
   })
 })

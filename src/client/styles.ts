@@ -79,9 +79,14 @@ export const styles = `
 /* Compaction marker: the shipped row keeps its icon, hover disclosure,
    sidebar action and accessible hint; only the summary text changes, from the
    estimated replaced-history size to the summarization call's 输入合计→输出.
-   The decorator publishes the label on the row's button. The pseudo-element inherits the button's color. */
-[data-dsc-compaction-label=true] > ${COMPACTION_SUMMARY}{display:none}
-[data-dsc-compaction-label=true]::after{content:var(--dsc-compaction-label);flex:1 1 auto;min-width:0;overflow:hidden;color:inherit;font-size:var(--dsh-content-font-size-secondary,13px);line-height:calc(24px + var(--dsh-content-font-delta,0px));white-space:nowrap;text-overflow:ellipsis;font-variant-numeric:tabular-nums}
+   The decorator publishes the label on the row's button; the shipped summary
+   span draws it through its own ::after. The native text keeps its box but
+   loses its advance (font-size 0), so the span keeps the shipped flex growth
+   and single-line clipping. The button's ::after stays free on purpose: another decorator
+   may own it (dsh-row-time puts the row clock there), and one pseudo-element
+   carries only one "content". */
+[data-dsc-compaction-label=true] > ${COMPACTION_SUMMARY}{font-size:0}
+[data-dsc-compaction-label=true] > ${COMPACTION_SUMMARY}::after{content:var(--dsc-compaction-label);font-size:var(--dsh-content-font-size-secondary,13px);line-height:calc(24px + var(--dsh-content-font-delta,0px));font-variant-numeric:tabular-nums}
 
 /* Compaction Fork row (dsh-fork-after-compaction): the row publishes its
    summarizer buckets on a data-dfac-usage pill, and this replaces the row's

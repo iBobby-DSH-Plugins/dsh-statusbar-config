@@ -8,10 +8,11 @@ This fork displays cache-read / uncached-input / output counters while retaining
 - Turn tails display their own counters; compaction markers can display summarizer input and output.
 - ContextMeter shows used / capacity, independently of Window billing.
 - Missing accounting or ambiguous compaction matches retain native display. Decorations stay within their owning conversation.
+- The compaction label is drawn inside the native summary position and leaves the row's trailing `::after` free, so it coexists with dsh-row-time's clock; either plugin alone renders as before.
 
 ## Compatibility
 
-Verified with DSH 0.3.0-rc.2 through source review and automated checks. Desktop testing is pending.
+Verified with DSH 0.3.0-rc.2 through source review, automated checks and a real-browser style check. Desktop testing is pending.
 
 ## Install
 

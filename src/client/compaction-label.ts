@@ -9,9 +9,11 @@
  * the action opening the summary in the sidebar. The Host
  * projection therefore carries the usage, an invisible decorator (the
  * composer dock entry, which is always mounted) matches each rendered marker
- * by the two counts it still prints when that pair is unique. The stylesheet hides the
- * shipped text and shows the label from a custom property. The row itself
- * stays exactly the shipped one.
+ * by the two counts it still prints when that pair is unique. The stylesheet
+ * collapses the shipped text inside its own summary span and shows the label
+ * from a custom property through that span's `::after`; the button's own
+ * `::after` is left to other decorators (dsh-row-time draws the row clock
+ * there). The row itself stays exactly the shipped one.
  */
 import { useLayoutEffect, type RefObject } from 'react'
 import { COMPACTION_SUMMARY } from './styles.js'

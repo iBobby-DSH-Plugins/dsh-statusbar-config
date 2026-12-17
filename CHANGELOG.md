@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.4.1 (2026-12-17, iBobbyTS fork)
+
+- Keep the compaction marker label visible next to `dsh-row-time`. The label was rendered through the marker button's `::after`, where `dsh-row-time` draws the row clock with equal specificity and later document order: with both plugins installed the clock took that box, the shipped summary stayed hidden, and the `输入合计→输出 tokens` label disappeared.
+- Draw the label through the shipped summary span's own `::after` instead. The native text keeps its box but loses its advance (`font-size: 0`), so the span keeps the shipped flex growth, single-line height and clipping; the button's `::after` is left to other decorators. The marker's accessible name now reads the native counts and then the label, and a label that does not fit clips without the native `…` glyph.
+- Pin the stylesheet contract with tests: the label lives in the summary span, that span is never removed from layout, and no rule generates content on the marker button's pseudo-elements.
+
 ## 0.4.0 (2026-10-26, iBobbyTS fork)
 
 - Label each compaction marker with the summarization call's own usage: `compact · 已压缩 709 条历史记录（约 413235 tokens）` now reads `compact · 173K→2.4K tokens` — all prompt input summed (uncached + cache read + cache write) → summary output.
