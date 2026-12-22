@@ -1,6 +1,6 @@
 # dsh-statusbar-config
 
-[English](README.en.md) · [上游 MannixHu/dsh-statusbar-config](https://github.com/MannixHu/dsh-statusbar-config) · MIT
+[English](README.en.md) · [上游 MannixHu/dsh-statusbar-config](https://github.com/MannixHu/dsh-statusbar-config) · [MITNC-1.0](LICENSE) + MIT
 
 本 fork 用缓存读取 / 未缓存输入 / 输出三个计数显示 DSH 用量，保留原生按钮、图标和明细弹窗。
 
@@ -30,4 +30,4 @@ Desktop 应先启动一次、完全退出后使用应用自带 CLI；网页 prof
 
 [详细文档](docs/usage.md) 包含模板变量、计量口径、数据降级、压缩标记、跨插件集成和开发命令。
 
-原作者 MannixHu；保留原项目 MIT 许可与署名。
+iBobby 的原创代码、修改、提示词和文档采用 [MITNC-1.0](LICENSE)。[上游 MannixHu/dsh-statusbar-config](docs/THIRD_PARTY_NOTICES.md) 的代码保留 MIT 许可，不受 MITNC 附加限制。

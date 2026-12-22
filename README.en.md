@@ -1,6 +1,6 @@
 # dsh-statusbar-config
 
-[中文](README.md) · [Upstream MannixHu/dsh-statusbar-config](https://github.com/MannixHu/dsh-statusbar-config) · MIT
+[中文](README.md) · [Upstream MannixHu/dsh-statusbar-config](https://github.com/MannixHu/dsh-statusbar-config) · [MITNC-1.0](LICENSE) + MIT
 
 This fork displays cache-read / uncached-input / output counters while retaining DSH's native controls and detail dialogs.
 
@@ -30,4 +30,4 @@ Edit the template in **Settings → Plugins → Status bar template**. Counters 
 
 The [detailed guide](docs/usage.md) covers template variables, accounting, fallbacks, compaction markers, plugin integration and development commands.
 
-Original author MannixHu; the fork retains the MIT license and attribution.
+Original code, modifications, prompts and documentation by iBobby use [MITNC-1.0](LICENSE). [Upstream material from MannixHu/dsh-statusbar-config](docs/THIRD_PARTY_NOTICES.md) retains its MIT license without MITNC restrictions.
