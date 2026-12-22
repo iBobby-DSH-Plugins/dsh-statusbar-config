@@ -1,6 +1,6 @@
 {
   "name": "dsh-statusbar-config",
-  "version": "0.4.1",
+  "version": "0.4.2",
   "description": "Session, post-compaction Window and per-Turn token usage for DeepSeek Harness",
   "icon": "./icon.svg",
   "type": "module",
@@ -9,7 +9,8 @@
     ".": "./lib/index.js",
     "./client": "./lib/client.js",
     "./package.json": "./package.json",
-    "./locale/*.json": "./locale/*.json"
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg"
   },
   "files": [
     "cordis.patch.yml",

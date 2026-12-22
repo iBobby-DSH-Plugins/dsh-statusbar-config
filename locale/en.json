@@ -1,6 +1,6 @@
 {
   "meta": {
-    "title": "Statusbar Enhancement",
+    "title": "Status Bar Plus",
     "description": "Shows session and current-window token usage below the DSH composer, and labels completed turns with cache-read/uncached-input/output counters."
   }
 }
