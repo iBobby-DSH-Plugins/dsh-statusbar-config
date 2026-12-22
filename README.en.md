@@ -12,7 +12,7 @@ This fork displays cache-read / uncached-input / output counters while retaining
 
 ## Compatibility
 
-Verified with DSH 0.3.0-rc.2 through source review, automated checks and a real-browser style check. Desktop testing is pending.
+Verified with DSH 0.3.0-rc.4 through source review, automated checks and a real-browser style check. Desktop testing is pending.
 
 ## Install
 
