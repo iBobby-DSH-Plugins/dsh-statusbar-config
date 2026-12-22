@@ -1,33 +1,37 @@
-# dsh-statusbar-config
+# Status Bar Plus
 
-[中文](README.md) · [Upstream MannixHu/dsh-statusbar-config](https://github.com/MannixHu/dsh-statusbar-config) · [MITNC-1.0](LICENSE) + MIT
+[简体中文](README.md) · English
 
-This fork displays cache-read / uncached-input / output counters while retaining DSH's native controls and detail dialogs.
+See cache reads, uncached input and output separately to check whether the cache is working.
 
-- Before compaction, show Session totals; after successful compaction, also show cumulative Window usage since that compaction.
-- Turn tails display their own counters; compaction markers can display summarizer input and output.
-- ContextMeter shows used / capacity, independently of Window billing.
-- Missing accounting or ambiguous compaction matches retain native display. Decorations stay within their owning conversation.
-- The compaction label is drawn inside the native summary position and leaves the row's trailing `::after` free, so it coexists with dsh-row-time's clock; either plugin alone renders as before.
+![Cache reads, uncached input and output below the composer](https://raw.githubusercontent.com/iBobby-DSH-Plugins/dsh-statusbar-config/main/docs/images/token-counts.webp)
 
-## Compatibility
+DSH 0.3.0-rc.4 verified by source review, automated checks and isolated Web loading. Desktop testing on this version is pending.
 
-Verified with DSH 0.3.0-rc.4 through source review, automated checks and a real-browser style check. Desktop testing is pending.
+Plugin Node.js range `>=22`
 
-## Install
+## Install and use
 
-Install this fork:
+In DSH Desktop, open Plugins → Add plugin → Git repository and paste this URL. Quit and reopen DSH after installation.
 
-```sh
-dsh plugin --profile desktop add github:iBobby-DSH-Plugins/dsh-statusbar-config
+```text
+https://github.com/iBobby-DSH-Plugins/dsh-statusbar-config.git
 ```
 
-For Desktop, launch it once, quit it, and use its bundled CLI. Use `--profile web` for the browser profile. Restart the target Host and refresh its client after installation or updates. Checked-in `lib/` entrypoints require no install-time build.
+Send a message. Read the turn totals under the answer and session totals below the composer. Click the usage button for details.
 
-## Usage and documentation
+## Reading the counters
 
-Edit the template in **Settings → Plugins → Status bar template**. Counters default to cache reads / uncached input / output; click a usage pill for exact counts. Window is cumulative billing since compaction, not current context occupancy.
+| Label | Scope |
+|---|---|
+| Session | Entire conversation |
+| Window | Usage accumulated since the last successful compaction |
+| Compaction marker | The summary request itself |
 
-The [detailed guide](docs/usage.md) covers template variables, accounting, fallbacks, compaction markers, plugin integration and development commands.
+![Session and Window counters after compaction](https://raw.githubusercontent.com/iBobby-DSH-Plugins/dsh-statusbar-config/main/docs/images/after-compaction.webp)
 
-Original code, modifications, prompts and documentation by iBobby use [MITNC-1.0](LICENSE). [Upstream material from MannixHu/dsh-statusbar-config](docs/THIRD_PARTY_NOTICES.md) retains its MIT license without MITNC restrictions.
+Window measures cumulative usage. The native context meter measures occupied space. Incomplete data leaves the native display intact. See the [counter guide](https://github.com/iBobby-DSH-Plugins/dsh-statusbar-config/blob/main/docs/usage.md).
+
+## Sources and licensing
+
+Original code and documentation by iBobby use [MITNC-1.0](LICENSE). [Upstream material from MannixHu/dsh-statusbar-config](https://github.com/iBobby-DSH-Plugins/dsh-statusbar-config/blob/main/docs/THIRD_PARTY_NOTICES.md) remains under MIT, exempt from MITNC restrictions.
