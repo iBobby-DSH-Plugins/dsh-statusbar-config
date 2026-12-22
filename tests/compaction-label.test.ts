@@ -130,9 +130,19 @@ describe('compaction label stylesheet', () => {
   const marker = '[data-dsc-compaction-label=true]'
 
   it('draws the label through the shipped summary span, not the marker button', () => {
-    expect(styles).toContain(`${marker} > ${COMPACTION_SUMMARY}{font-size:0}`)
+    expect(styles).toContain(`${marker} > ${COMPACTION_SUMMARY}{font-size:0;line-height:0}`)
     // The label rule restores the font size the collapsing rule removed.
     expect(styles).toContain(`${marker} > ${COMPACTION_SUMMARY}::after{content:var(${COMPACTION_LABEL_PROPERTY});font-size:var(--dsh-content-font-size-secondary,13px);`)
+  })
+
+  it('zeros the span line height so the inline label does not sit on a zero-size strut', () => {
+    // With only font-size: 0 the span's 24px strut keeps the baseline at its
+    // middle and the baseline-aligned ::after is lifted above the title;
+    // resetting line-height lets the pseudo's own line height define the line.
+    const collapse = styles.match(/\[data-dsc-compaction-label=true\] > span\[aria-hidden="true"\]:nth-child\(3\) \+ span\{([^}]*)\}/)
+    expect(collapse?.[1]).toBe('font-size:0;line-height:0')
+    const label = styles.match(/\[data-dsc-compaction-label=true\] > span\[aria-hidden="true"\]:nth-child\(3\) \+ span::after\{([^}]*)\}/)
+    expect(label?.[1]).toContain('line-height:calc(24px + var(--dsh-content-font-delta,0px))')
   })
 
   it('keeps the summary span in layout and out of display:none, so its pseudo-element renders', () => {

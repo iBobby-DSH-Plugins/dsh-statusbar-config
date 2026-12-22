@@ -4,6 +4,7 @@
 
 - Keep the compaction marker label visible next to `dsh-row-time`. The label was rendered through the marker button's `::after`, where `dsh-row-time` draws the row clock with equal specificity and later document order: with both plugins installed the clock took that box, the shipped summary stayed hidden, and the `输入合计→输出 tokens` label disappeared.
 - Draw the label through the shipped summary span's own `::after` instead. The native text keeps its box but loses its advance (`font-size: 0`), so the span keeps the shipped flex growth, single-line height and clipping; the button's `::after` is left to other decorators. The marker's accessible name now reads the native counts and then the label, and a label that does not fit clips without the native `…` glyph.
+  - Zero the summary span's `line-height` with its `font-size`: a zero-size strut still contributes the shipped 24px line height, so the label's baseline sat 2.5–3.5px above the title and the row clock, and its line box grew past the row (29px at 14px body text). With both zeroed, the label's own line height sets the line box and its baseline matches the title and the time; checked at 12, 14, 16 and 20px content text sizes.
 - Pin the stylesheet contract with tests: the label lives in the summary span, that span is never removed from layout, and no rule generates content on the marker button's pseudo-elements.
 
 ## 0.4.0 (2026-10-26, iBobbyTS fork)

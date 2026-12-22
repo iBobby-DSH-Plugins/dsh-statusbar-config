@@ -81,11 +81,15 @@ export const styles = `
    estimated replaced-history size to the summarization call's 输入合计→输出.
    The decorator publishes the label on the row's button; the shipped summary
    span draws it through its own ::after. The native text keeps its box but
-   loses its advance (font-size 0), so the span keeps the shipped flex growth
-   and single-line clipping. The button's ::after stays free on purpose: another decorator
-   may own it (dsh-row-time puts the row clock there), and one pseudo-element
-   carries only one "content". */
-[data-dsc-compaction-label=true] > ${COMPACTION_SUMMARY}{font-size:0}
+   loses its advance (font-size 0), and the span's line height is zeroed too:
+   a zero-size strut still contributes the shipped 24px line height and puts
+   the baseline at its middle, so a 13px baseline-aligned ::after is lifted
+   2.5-3.5px above the title and stretches the line box past the row's 24px
+   height. With both zeroed the label's own line-height sets the line box and
+   its baseline matches the title. The button's ::after stays free on purpose:
+   another decorator may own it (dsh-row-time puts the row clock there), and
+   one pseudo-element carries only one "content". */
+[data-dsc-compaction-label=true] > ${COMPACTION_SUMMARY}{font-size:0;line-height:0}
 [data-dsc-compaction-label=true] > ${COMPACTION_SUMMARY}::after{content:var(--dsc-compaction-label);font-size:var(--dsh-content-font-size-secondary,13px);line-height:calc(24px + var(--dsh-content-font-delta,0px));font-variant-numeric:tabular-nums}
 
 /* Compaction Fork row (dsh-fork-after-compaction): the row publishes its
