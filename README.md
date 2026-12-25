@@ -26,7 +26,7 @@ https://github.com/iBobby-DSH-Plugins/dsh-statusbar-config.git
 |---|---|
 | Session | 整个会话 |
 | Window | 最近一次成功压缩以来的累计用量 |
-| 压缩标记 | 本次摘要调用 |
+| 压缩标记 | 本次摘要调用，包括 Goal 启动和校验前摘要 |
 
 ![压缩后的 Session 和 Window 两组计数](https://raw.githubusercontent.com/iBobby-DSH-Plugins/dsh-statusbar-config/main/docs/images/after-compaction.webp)
 

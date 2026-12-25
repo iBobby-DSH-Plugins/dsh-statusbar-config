@@ -26,7 +26,7 @@ Send a message. Read the turn totals under the answer and session totals below t
 |---|---|
 | Session | Entire conversation |
 | Window | Usage accumulated since the last successful compaction |
-| Compaction marker | The summary request itself |
+| Compaction marker | The summary request itself, including Goal startup and pre-verification summaries |
 
 ![Session and Window counters after compaction](https://raw.githubusercontent.com/iBobby-DSH-Plugins/dsh-statusbar-config/main/docs/images/after-compaction.webp)
 

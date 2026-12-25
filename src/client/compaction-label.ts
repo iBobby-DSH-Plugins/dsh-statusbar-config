@@ -46,7 +46,7 @@ export interface ShadowedCounts {
  * @param entry - projection entry for the compaction.
  * @returns `输入合计→输出 tokens`, e.g. `173.3K→2.4K tokens`.
  */
-export function compactionUsageLabel(entry: CompactionUsageEntry): string {
+export function compactionUsageLabel<T extends Pick<CompactionUsageEntry, 'inputTokens' | 'outputTokens'>>(entry: T): string {
   return `${formatTokens(entry.inputTokens)}→${formatTokens(entry.outputTokens)} tokens`
 }
 
@@ -83,6 +83,16 @@ export function entriesByCounts(entries: readonly CompactionUsageEntry[]): Map<s
   return byCounts
 }
 
+// A private Goal review has no replacement event. Never borrow usage from
+// a landed checkpoint with coincidentally identical estimated history counts.
+function privateUsage(row: Element) {
+  const input = row.getAttribute('data-goal-input-tokens')
+  const output = row.getAttribute('data-goal-output-tokens')
+  if (!input || !output || !/^\d+$/.test(input) || !/^\d+$/.test(output)) return
+  const inputTokens = Number(input), outputTokens = Number(output)
+  if (Number.isSafeInteger(inputTokens) && Number.isSafeInteger(outputTokens)) return { inputTokens, outputTokens }
+}
+
 /**
  * Replace one marker's summary text when the projection covers its counts.
  * Idempotent: re-applying rewrites the same attribute and property.
@@ -93,7 +103,8 @@ export function entriesByCounts(entries: readonly CompactionUsageEntry[]): Map<s
 export function labelMarkerButton(button: Element, byCounts: Map<string, CompactionUsageEntry>): boolean {
   const summary = button.querySelector(`:scope > ${COMPACTION_SUMMARY}`)
   const counts = summary === null ? undefined : shadowedCounts(summary.textContent ?? '')
-  const entry = counts === undefined ? undefined : byCounts.get(countsKey(counts))
+  const review = button.closest('[data-goal-compaction]')
+  const entry = review ? privateUsage(review) : counts && byCounts.get(countsKey(counts))
   if (entry === undefined) {
     clearMarkerLabel(button)
     return false
@@ -161,7 +172,13 @@ export function useCompactionLabelPatch(useProjection: ProjectionReader, anchor:
     const scope = anchor.current?.closest('[data-conversation-content]')
     if (scope === undefined || scope === null) return
     applyCompactionLabels(scope, entries ?? [])
-    if (typeof MutationObserver === 'undefined') return () => { applyCompactionLabels(scope, []) }
+    const release = () => {
+      for (const icon of scope.querySelectorAll(MARKER_ICON)) {
+        const button = icon.closest('button')
+        if (button) clearMarkerLabel(button)
+      }
+    }
+    if (typeof MutationObserver === 'undefined') return release
     const queue = new Set<Element>()
     let frame: number | undefined
     const flush = () => {
@@ -183,6 +200,10 @@ export function useCompactionLabelPatch(useProjection: ProjectionReader, anchor:
     const observer = new MutationObserver(records => {
       const touched: Element[] = []
       for (const record of records) {
+        if (record.type === 'attributes') {
+          touched.push(...markerButtonsIn([record.target]))
+          continue
+        }
         touched.push(...markerButtonsIn(record.addedNodes))
         // The summary text can also arrive as a later text/child update, and
         // the marker may be inserted before it is filled in.
@@ -194,11 +215,14 @@ export function useCompactionLabelPatch(useProjection: ProjectionReader, anchor:
       }
       schedule(touched)
     })
-    observer.observe(scope, { childList: true, subtree: true, characterData: true })
+    observer.observe(scope, {
+      childList: true, subtree: true, characterData: true,
+      attributeFilter: ['data-goal-input-tokens', 'data-goal-output-tokens'],
+    })
     return () => {
       observer.disconnect()
       if (frame !== undefined) cancelAnimationFrame(frame)
-      applyCompactionLabels(scope, [])
+      release()
     }
   }, [entries, anchor, sessionId])
 }

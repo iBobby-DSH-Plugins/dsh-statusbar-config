@@ -11,8 +11,10 @@ const entry: CompactionUsageEntry = {
 }
 
 /** Minimal stand-in for one shipped compaction button and its marker icon. */
-function marker(summaryText: string) {
+function marker(summaryText: string, review: Record<string, string> | null = null) {
   const button = {
+    closest: (selector: string) => selector === '[data-goal-compaction]' && review
+      ? { getAttribute: (name: string) => review[name] ?? null } : null,
     lastElementChild: { textContent: '在侧栏查看摘要' },
     querySelector: (selector: string) => selector === ':scope > span[aria-hidden="true"]:nth-child(3) + span'
       ? { textContent: summaryText } : null,
@@ -29,6 +31,20 @@ describe('compaction marker label', () => {
   it('formats the summarizer usage as input total → output', () => {
     expect(compactionUsageLabel(entry)).toBe('173K→2.4K tokens')
     expect(compactionUsageLabel({ ...entry, inputTokens: 383, outputTokens: 12 })).toBe('383→12 tokens')
+  })
+
+  it('keeps Goal review usage local even when a checkpoint has the same estimated counts', () => {
+    const text = 'Compacted 709 history items (~413235 tokens)'
+    const usage = { 'data-goal-input-tokens': '2300', 'data-goal-output-tokens': '470' }
+    const row = marker(text, usage)
+    applyCompactionLabels(row.root, [entry])
+    expect(row.button.style.setProperty).toHaveBeenCalledWith(COMPACTION_LABEL_PROPERTY, '"2.3K→470 tokens"')
+    for (const invalid of [{}, { ...usage, 'data-goal-input-tokens': '-1' }, { ...usage, 'data-goal-output-tokens': '' }]) {
+      const missing = marker(text, invalid)
+      applyCompactionLabels(missing.root, [entry])
+      expect(missing.button.style.setProperty).not.toHaveBeenCalled()
+      expect(missing.button.removeAttribute).toHaveBeenCalledWith(COMPACTION_LABEL_ATTRIBUTE)
+    }
   })
 
   it('reads the printed counts in both shipped locales', () => {
